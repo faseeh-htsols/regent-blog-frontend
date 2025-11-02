@@ -1,0 +1,30 @@
+// App Scss //
+@import '../public/assets/scss/app.scss';
+.react-datepicker-wrapper{
+    width: 100%;
+}
+/* Ensure full border for the calendar + time column */
+.rdp-cal.react-datepicker {
+  border: 1px solid #dee2e6 !important;
+  border-radius: .375rem !important;
+}
+
+/* Divider between calendar and time list */
+.rdp-cal .react-datepicker__time-container {
+  border-left: 1px solid #dee2e6 !important;
+  /* Fix the missing right border */
+  border-right: 1px solid #dee2e6 !important;
+  border-top-right-radius: .375rem !important;
+  border-bottom-right-radius: .375rem !important;
+  width: fit-content;
+}
+
+/* Make the inner scroll area not clip the border look */
+.rdp-cal .react-datepicker__time-container .react-datepicker__time {
+  border: 0 !important;
+}
+
+/* Optional: align triangle to the new border radius */
+.rdp-cal .react-datepicker__triangle {
+  display: none; /* or tweak if you want the pointer */
+}

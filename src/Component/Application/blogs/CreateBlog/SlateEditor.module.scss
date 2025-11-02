@@ -1,0 +1,75 @@
+/* components/SlateEditor.module.scss */
+
+$border: #e5e7eb;
+$muted: #6b7280;
+$bg-soft: #f9fafb;
+$btn: #ffffff;
+$btn-border: #d1d5db;
+$btn-active: #111827;
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid $border;
+  border-radius: 10px;
+  background: $bg-soft;
+}
+
+.btn {
+  padding: 6px 8px;
+  font-size: 13px;
+  line-height: 1;
+  border: 1px solid $btn-border;
+  border-radius: 6px;
+  background: $btn;
+  cursor: pointer;
+  &[data-active="true"] {
+    background: $btn-active;
+    color: #fff;
+    border-color: $btn-active;
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.divider {
+  width: 1px;
+  background: $btn-border;
+  margin: 0 6px;
+}
+
+.editorSurface {
+  min-height: 260px;
+  padding: 16px;
+  border: 1px solid $border;
+  border-radius: 12px;
+  outline: none;
+  white-space: pre-wrap;
+
+  strong,
+  b {
+    font-weight: 700;
+  }
+
+  p { margin: 0 0 0.8em; line-height: 1.6; }
+  h1 { font-size: 1.8rem; margin: 1.2em 0 0.4em; }
+  h2 { font-size: 1.4rem; margin: 1.1em 0 0.4em; }
+  h3 { font-size: 1.2rem; margin: 1em 0 0.4em; }
+  ul, ol { padding-left: 1.2em; margin: 0.6em 0 0.8em; list-style-position: outside; }
+  ul { list-style-type: disc; }
+  ol { list-style-type: decimal; }
+  a { text-decoration: underline; color: #2563eb; cursor: pointer; }
+}
+
+.counter { font-size: 12px; color: $muted; align-self: flex-end; text-align: right; }
+

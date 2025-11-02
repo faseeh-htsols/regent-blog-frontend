@@ -1,0 +1,17 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 511.058 511.058">
+  <g>
+    <line x1="140.574" y1="370.484" x2="15" y2="496.058"
+      fill="none" stroke="#000000" stroke-width="30"
+      stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="496.058" y1="15" x2="369.79" y2="141.268"
+      fill="none" stroke="#000000" stroke-width="30"
+      stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M496.058,255.529c0,0-107.688,148.473-240.529,148.473S15,255.529,15,255.529s107.688-148.473,240.529-148.473S496.058,255.529,496.058,255.529z"
+      fill="none" stroke="#000000" stroke-width="30"
+      stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="255.529" cy="255.529" rx="83.12" ry="83.12"
+      fill="none" stroke="#000000" stroke-width="30"
+      stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

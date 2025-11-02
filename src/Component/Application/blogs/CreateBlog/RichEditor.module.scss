@@ -1,0 +1,131 @@
+/* components/RichEditor.module.scss */
+
+$border: #e5e7eb;
+$muted: #6b7280;
+$bg-soft: #f9fafb;
+$btn: #ffffff;
+$btn-border: #d1d5db;
+$btn-active: #111827;
+$code-bg: #0b1020;
+$code-fg: #e5e7eb;
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid $border;
+  border-radius: 10px;
+  background: $bg-soft;
+}
+
+.btn {
+  padding: 6px 8px;
+  font-size: 13px;
+  line-height: 1;
+  border: 1px solid $btn-border;
+  border-radius: 6px;
+  background: $btn;
+  cursor: pointer;
+  &[data-active="true"] {
+    background: $btn-active;
+    color: #fff;
+    border-color: $btn-active;
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.divider {
+  width: 1px;
+  background: $btn-border;
+  margin: 0 6px;
+}
+
+.editorSurface {
+  min-height: 260px;
+  padding: 16px;
+  border: 1px solid $border;
+  border-radius: 12px;
+  outline: none;
+  // Ensure bold is visually bold even with global resets/fonts
+  strong,
+  b {
+    font-weight: 700;
+  }
+
+  // basic prose defaults
+  p { margin: 0 0 0.8em; line-height: 1.6; }
+  h1 { font-size: 1.8rem; margin: 1.2em 0 0.4em; }
+  h2 { font-size: 1.4rem; margin: 1.1em 0 0.4em; }
+  h3 { font-size: 1.2rem; margin: 1em 0 0.4em; }
+  ul, ol { padding-left: 1.2em; margin: 0.6em 0 0.8em; list-style-position: outside; }
+  ul { list-style-type: disc; }
+  ol { list-style-type: decimal; }
+  blockquote { border-left: 4px solid $border; padding-left: 12px; color: $muted; margin: 0.8em 0; }
+  code { background: #f3f4f6; padding: 2px 4px; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  pre { background: $code-bg; color: $code-fg; padding: 12px; border-radius: 8px; overflow: auto; }
+  img { max-width: 100%; height: auto; display: block; margin: 8px 0; }
+
+  :global(a.tiptap-link) {
+    text-decoration: underline;
+    cursor: pointer;
+    color: #2563eb;
+    transition: color .15s ease;
+    &:hover { color: #1d4ed8; text-decoration: underline; }
+    &:focus {
+      outline: 2px solid rgba(37, 99, 235, .35);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+  }
+}
+
+.counter { font-size: 12px; color: $muted; align-self: flex-end; text-align: right; }
+
+/* read-only wrapper */
+.prose {
+  border: 1px solid $border;
+  border-radius: 12px;
+  padding: 16px;
+
+  // mirror some of editorSurface styles for display pages
+  p { margin: 0 0 0.8em; line-height: 1.6; }
+  h1 { font-size: 1.8rem; margin: 1.2em 0 0.4em; }
+  h2 { font-size: 1.4rem; margin: 1.1em 0 0.4em; }
+  h3 { font-size: 1.2rem; margin: 1em 0 0.4em; }
+  ul, ol { padding-left: 1.2em; margin: .6em 0 .8em; }
+  blockquote { border-left: 4px solid $border; padding-left: 12px; color: $muted; margin: .8em 0; }
+  code { background: #f3f4f6; padding: 2px 4px; border-radius: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  pre { background: $code-bg; color: $code-fg; padding: 12px; border-radius: 8px; overflow: auto; }
+  img { max-width: 100%; height: auto; display: block; margin: 8px 0; }
+}
+
+/* Slash command menu */
+.slashMenu {
+  position: absolute;
+  z-index: 9999;
+  background: #fff;
+  border: 1px solid $btn-border;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  overflow: hidden;
+
+  ul { list-style: none; margin: 0; padding: 6px; }
+  li {
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    &:hover { background: #f3f4f6; }
+    &[data-active="true"] { background: #e5e7eb; }
+  }
+}
